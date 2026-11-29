@@ -37,7 +37,7 @@ public class CategoriaJDBC {
 
     public Categoria createCategoria(Categoria c) {
         UUID id = UUID.randomUUID();
-        conexionDB.update("INSERT INTO categorias (" + COLUMNAS + ") VALUES (?, ?)", id, c.nombre());
-        return new Categoria(id.toString(), c.nombre());
+        conexionDB.update("INSERT INTO categorias (" + COLUMNAS + ") VALUES (?, ?)", id, c.getNombre());
+        return new Categoria(id.toString(), c.getNombre());
     }
 }

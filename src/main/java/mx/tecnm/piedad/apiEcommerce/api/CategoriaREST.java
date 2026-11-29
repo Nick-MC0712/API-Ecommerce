@@ -39,6 +39,6 @@ public class CategoriaREST {
     @PostMapping
     public ResponseEntity<Categoria> createCategoria(@RequestBody Categoria categoria) {
         Categoria creada = repositorio.createCategoria(categoria);
-        return ResponseEntity.created(URI.create("/api/categorias/" + creada.id())).body(creada);
+        return ResponseEntity.created(URI.create("/api/categorias/" + creada.getId())).body(creada);
     }
 }
