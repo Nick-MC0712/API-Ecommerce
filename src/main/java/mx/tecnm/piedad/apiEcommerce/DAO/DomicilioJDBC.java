@@ -44,9 +44,9 @@ public class DomicilioJDBC {
     public Domicilio createDomicilio(Domicilio d) {
         UUID id = UUID.randomUUID();
         conexionDB.update("INSERT INTO domicilios (" + COLUMNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                id, d.calle(), d.numero(), d.colonia(), d.cp(), d.estado(), d.ciudad(),
-                Db.uuidONulo(d.usuariosId()));
-        return new Domicilio(id.toString(), d.calle(), d.numero(), d.colonia(), d.cp(), d.estado(),
-                d.ciudad(), d.usuariosId());
+                id, d.getCalle(), d.getNumero(), d.getColonia(), d.getCp(), d.getEstado(), d.getCiudad(),
+                Db.uuidONulo(d.getUsuariosId()));
+        return new Domicilio(id.toString(), d.getCalle(), d.getNumero(), d.getColonia(), d.getCp(), d.getEstado(),
+                d.getCiudad(), d.getUsuariosId());
     }
 }

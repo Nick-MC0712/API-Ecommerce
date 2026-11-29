@@ -39,6 +39,6 @@ public class DomicilioREST {
     @PostMapping
     public ResponseEntity<Domicilio> createDomicilio(@RequestBody Domicilio domicilio) {
         Domicilio creado = repositorio.createDomicilio(domicilio);
-        return ResponseEntity.created(URI.create("/api/domicilios/" + creado.id())).body(creado);
+        return ResponseEntity.created(URI.create("/api/domicilios/" + creado.getId())).body(creado);
     }
 }

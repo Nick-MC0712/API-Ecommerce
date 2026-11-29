@@ -39,6 +39,6 @@ public class UsuarioREST {
     @PostMapping
     public ResponseEntity<Usuario> createUsuario(@RequestBody Usuario usuario) {
         Usuario creado = repositorio.createUsuario(usuario);
-        return ResponseEntity.created(URI.create("/api/usuarios/" + creado.id())).body(creado);
+        return ResponseEntity.created(URI.create("/api/usuarios/" + creado.getId())).body(creado);
     }
 }
