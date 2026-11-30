@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import mx.tecnm.piedad.apiEcommerce.DTO.Categoria;
@@ -16,10 +15,6 @@ public class CategoriaJDBC {
 
     private static final String COLUMNAS = "id, nombre";
 
-    private static final RowMapper<Categoria> MAPPER = (rs, n) -> new Categoria(
-            rs.getString("id"),
-            rs.getString("nombre"));
-
     private final JdbcTemplate conexionDB;
 
     public CategoriaJDBC(JdbcTemplate conexionDB) {
@@ -27,17 +22,20 @@ public class CategoriaJDBC {
     }
 
     public List<Categoria> getCategorias() {
-        return conexionDB.query("SELECT " + COLUMNAS + " FROM categorias", MAPPER);
+        String sql = "SELECT " + COLUMNAS + " FROM categorias";
+        return conexionDB.query(sql, new CategoriaRowMapper());
     }
 
     public Optional<Categoria> getCategoriaById(String id) {
-        return conexionDB.query("SELECT " + COLUMNAS + " FROM categorias WHERE id = ?", MAPPER, Db.uuid(id))
+        String sql = "SELECT " + COLUMNAS + " FROM categorias WHERE id = ?";
+        return conexionDB.query(sql, new CategoriaRowMapper(), Db.uuid(id))
                 .stream().findFirst();
     }
 
     public Categoria createCategoria(Categoria c) {
         UUID id = UUID.randomUUID();
-        conexionDB.update("INSERT INTO categorias (" + COLUMNAS + ") VALUES (?, ?)", id, c.getNombre());
+        String sql = "INSERT INTO categorias (" + COLUMNAS + ") VALUES (?, ?)";
+        conexionDB.update(sql, id, c.getNombre());
         return new Categoria(id.toString(), c.getNombre());
     }
 }
