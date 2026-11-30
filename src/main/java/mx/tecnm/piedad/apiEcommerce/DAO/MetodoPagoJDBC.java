@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import mx.tecnm.piedad.apiEcommerce.DTO.MetodoPago;
@@ -16,11 +15,6 @@ public class MetodoPagoJDBC {
 
     private static final String COLUMNAS = "id, nombre, comision";
 
-    private static final RowMapper<MetodoPago> MAPPER = (rs, n) -> new MetodoPago(
-            rs.getString("id"),
-            rs.getString("nombre"),
-            rs.getBigDecimal("comision"));
-
     private final JdbcTemplate conexionDB;
 
     public MetodoPagoJDBC(JdbcTemplate conexionDB) {
@@ -28,18 +22,20 @@ public class MetodoPagoJDBC {
     }
 
     public List<MetodoPago> getMetodosPago() {
-        return conexionDB.query("SELECT " + COLUMNAS + " FROM metodos_pago", MAPPER);
+        String sql = "SELECT " + COLUMNAS + " FROM metodos_pago";
+        return conexionDB.query(sql, new MetodoPagoRowMapper());
     }
 
     public Optional<MetodoPago> getMetodoPagoById(String id) {
-        return conexionDB.query("SELECT " + COLUMNAS + " FROM metodos_pago WHERE id = ?", MAPPER, Db.uuid(id))
+        String sql = "SELECT " + COLUMNAS + " FROM metodos_pago WHERE id = ?";
+        return conexionDB.query(sql, new MetodoPagoRowMapper(), Db.uuid(id))
                 .stream().findFirst();
     }
 
     public MetodoPago createMetodoPago(MetodoPago m) {
         UUID id = UUID.randomUUID();
-        conexionDB.update("INSERT INTO metodos_pago (" + COLUMNAS + ") VALUES (?, ?, ?)",
-                id, m.getNombre(), m.getComision());
+        String sql = "INSERT INTO metodos_pago (" + COLUMNAS + ") VALUES (?, ?, ?)";
+        conexionDB.update(sql, id, m.getNombre(), m.getComision());
         return new MetodoPago(id.toString(), m.getNombre(), m.getComision());
     }
 }
