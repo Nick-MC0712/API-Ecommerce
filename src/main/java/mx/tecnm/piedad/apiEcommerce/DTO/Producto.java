@@ -13,9 +13,10 @@ public class Producto {
     private double ancho;
     private double profundidad;
     private String categoriasId;
+    private boolean activo;
 
 
-    public Producto(String id, String nombre, String descripcion, double precio, String color, String sku, String marca, double peso, double alto, double ancho, double profundidad, String categoriasId){
+    public Producto(String id, String nombre, String descripcion, double precio, String color, String sku, String marca, double peso, double alto, double ancho, double profundidad, String categoriasId, boolean activo){
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -28,6 +29,7 @@ public class Producto {
         this.ancho = ancho;
         this.profundidad = profundidad;
         this.categoriasId = categoriasId;
+        this.activo = activo;
     }
     
     //Getters y setters
@@ -113,5 +115,12 @@ public class Producto {
     }
     public void setCategoriasId(String categoriasId){
         this.categoriasId = categoriasId;
+    }
+
+    public boolean getActivo(){
+        return activo;
+    }
+    public void setActivo(boolean activo){
+        this.activo = activo;
     }
 }

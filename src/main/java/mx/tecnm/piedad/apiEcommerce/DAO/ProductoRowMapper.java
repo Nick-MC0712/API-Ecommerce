@@ -21,7 +21,8 @@ public class ProductoRowMapper implements RowMapper<Producto>{
         double ancho = rs.getDouble("ancho");
         double profundidad = rs.getDouble("profundidad");
         String categoriasId = rs.getString("categorias_id");
+        boolean activo = rs.getBoolean("activo");
 
-        return new Producto(id, nombre, descripcion, precio, color, sku, marca, peso, alto, ancho, profundidad, categoriasId);
+        return new Producto(id, nombre, descripcion, precio, color, sku, marca, peso, alto, ancho, profundidad, categoriasId, activo);
     }
 }

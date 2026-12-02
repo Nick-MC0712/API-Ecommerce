@@ -17,34 +17,39 @@ import org.springframework.web.bind.annotation.RestController;
 import mx.tecnm.piedad.apiEcommerce.DAO.ProductoJDBC;
 import mx.tecnm.piedad.apiEcommerce.DTO.Producto;
 
-
-@RestController 
-@RequestMapping ("/api/productos")
+@RestController
+@RequestMapping("/api/productos")
 public class ProductoREST {
-    @Autowired 
+    @Autowired
     //Inyección de dependencias
     ProductoJDBC repositorio;
 
     //endpoint para recuperar todos los productos
-    @GetMapping 
+    @GetMapping
     public List<Producto> getProductos() {
         return repositorio.getProductos();
     }
 
     //endpoint para recuperar productos por su id
-    @GetMapping ("/{id}")
-    public Producto getProductoById(@PathVariable String id){
-        return repositorio.getProductoById(id);
+    @GetMapping("/{id}")
+    public ResponseEntity<Producto> getProductoById(@PathVariable String id) {
+        try {
+            return ResponseEntity.ok(repositorio.getProductoById(id));
+        } catch (DataAccessException e) {
+            return ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     //endpoint para crear un nuevo producto
     @PostMapping
-    public Producto createProducto(@RequestBody Producto producto){
+    public Producto createProducto(@RequestBody Producto producto) {
         Producto productoCreado = repositorio.createProducto(producto);
         return productoCreado;
     }
 
-    //actualizar
+    //endpoint para actualizar un producto
     @PutMapping("/{id}")
     public ResponseEntity<Producto> updateProducto(@PathVariable String id, @RequestBody Producto producto) {
         try {
@@ -53,12 +58,14 @@ public class ProductoREST {
             return ResponseEntity.ok(productoActualizado);
         } catch (DataAccessException e) {
             return ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
         }
     }
 
-    //
+    //endpoint para eliminar un producto
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteProducto(@PathVariable String id) {
+    public ResponseEntity<Void> deleteProducto(@PathVariable String id) {
         try {
             repositorio.getProductoById(id);
         } catch (DataAccessException e) {
