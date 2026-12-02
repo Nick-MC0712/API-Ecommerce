@@ -35,9 +35,37 @@ public class UsuarioJDBC {
     public Usuario createUsuario(Usuario u) {
         UUID id = UUID.randomUUID();
         String sql = "INSERT INTO usuarios (" + COLUMNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?)";
-        conexionDB.update(sql, id, u.getNombre(), u.getEmail(), u.getTelefono(),
-                Db.enumPg(u.getSexo()), u.getFechaNacimiento(), u.getContrasena());
+
+        conexionDB.update( sql, 
+            id, 
+            u.getNombre(), 
+            u.getEmail(), 
+            u.getTelefono(),
+            Db.enumPg(u.getSexo()), 
+            u.getFechaNacimiento(), 
+            u.getContrasena()
+        );
+
         return new Usuario(id.toString(), u.getNombre(), u.getEmail(), u.getTelefono(), u.getSexo(),
                 u.getFechaNacimiento(), u.getContrasena());
+    }
+ 
+    public Usuario updateUsuario(String id, Usuario usuario) {
+        String sql = """
+            UPDATE usuarios SET
+                nombre = ?, email = ?, telefono = ?, sexo = ?, fecha_nacimiento = ?
+            WHERE
+                id = ?
+            RETURNING *
+        """;
+
+        return conexionDB.queryForObject( sql, new UsuarioRowMapper(),
+            usuario.getNombre(),
+            usuario.getEmail(),
+            usuario.getTelefono(),
+            Db.enumPg(usuario.getSexo()),
+            usuario.getFechaNacimiento(),
+            UUID.fromString(id)
+        );
     }
 }
