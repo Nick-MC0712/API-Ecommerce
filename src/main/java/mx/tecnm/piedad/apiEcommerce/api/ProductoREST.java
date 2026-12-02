@@ -3,15 +3,20 @@ package mx.tecnm.piedad.apiEcommerce.api;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import mx.tecnm.piedad.apiEcommerce.DAO.ProductoJDBC;
 import mx.tecnm.piedad.apiEcommerce.DTO.Producto;
+
 
 @RestController 
 @RequestMapping ("/api/productos")
@@ -37,5 +42,32 @@ public class ProductoREST {
     public Producto createProducto(@RequestBody Producto producto){
         Producto productoCreado = repositorio.createProducto(producto);
         return productoCreado;
+    }
+
+    //actualizar
+    @PutMapping("/{id}")
+    public ResponseEntity<Producto> updateProducto(@PathVariable String id, @RequestBody Producto producto) {
+        try {
+            repositorio.getProductoById(id);
+            Producto productoActualizado = repositorio.updateProducto(id, producto);
+            return ResponseEntity.ok(productoActualizado);
+        } catch (DataAccessException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    //
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteProducto(@PathVariable String id) {
+        try {
+            repositorio.getProductoById(id);
+        } catch (DataAccessException e) {
+            return ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        repositorio.deleteProducto(id);
+        return ResponseEntity.noContent().build();
     }
 }
