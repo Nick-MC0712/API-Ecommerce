@@ -67,6 +67,17 @@ public class UsuarioREST {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUsuario(@PathVariable String id) {
+        try {
+            repositorio.deleteUsuario(id);    
+        }
+        catch (Exception e) {
+            // Aunque el usuario no existe no hago nada
+            // a pesar de que de error.
+            // Esto se hace por que DELETE es idempotente
+            // y debe generar el mismo resultado a pesar
+            // de ser ejecutado N veces.
+        }
+
         return ResponseEntity.noContent().build();
     }
 }
