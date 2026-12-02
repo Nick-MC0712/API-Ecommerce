@@ -58,7 +58,7 @@ public class UsuarioREST {
             System.err.println(e.getMessage());
             return ResponseEntity
                 .status(HttpStatus.CONFLICT)
-                .body("Conflicto interno");
+                .body("Conflicto interno al actualizar el cliente");
         }
 
         Usuario usuarioActualizado = repositorio.updateUsuario(id, usuario);
