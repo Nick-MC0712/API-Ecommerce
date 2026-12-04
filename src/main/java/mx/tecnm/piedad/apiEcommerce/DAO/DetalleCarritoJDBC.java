@@ -16,12 +16,12 @@ public class DetalleCarritoJDBC {
     private String sql;
 
     public List<DetalleCarrito> getDetallesCarrito() {
-        sql = "SELECT * FROM detalles_carrito";
+        sql = "SELECT * FROM detalles_carrito WHERE activo = TRUE";
         return conexionDB.query(sql, new DetalleCarritoRowMapper());
     }
 
     public DetalleCarrito getDetalleCarritoById(String id) {
-        sql = "SELECT * FROM detalles_carrito WHERE id = ?";
+        sql = "SELECT * FROM detalles_carrito WHERE id = ? AND activo = TRUE";
         return conexionDB.queryForObject(sql, new DetalleCarritoRowMapper(), UUID.fromString(id));
     }
 
@@ -35,5 +35,23 @@ public class DetalleCarritoJDBC {
 
         return new DetalleCarrito(id.toString(), detalle.getCantidad(), detalle.getPrecio(),
                 detalle.getProductosId(), detalle.getUsuariosId());
+    }
+
+    //Actualizar detalle de carrito
+    public DetalleCarrito updateDetalleCarrito(String id, DetalleCarrito d) {
+        String sql = "UPDATE detalles_carrito SET cantidad = ?, precio = ?, productos_id = ?, usuarios_id = ? WHERE id = ? and activo = TRUE";
+        conexionDB.update(sql,
+                d.getCantidad(),
+                d.getPrecio(),
+                UUID.fromString(d.getProductosId()),
+                UUID.fromString(d.getUsuariosId()),
+                UUID.fromString(id));
+        return new DetalleCarrito(id, d.getCantidad(), d.getPrecio(), d.getProductosId(), d.getUsuariosId());
+    }
+
+    //Eliminar detalle de carrito
+    public void deleteDetalleCarrito(String id) {
+        String sql = "DELETE FROM detalles_carrito WHERE id = ? and activo = TRUE";
+        conexionDB.update(sql, UUID.fromString(id));
     }
 }
