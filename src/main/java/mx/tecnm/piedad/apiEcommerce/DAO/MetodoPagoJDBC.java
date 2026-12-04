@@ -27,7 +27,7 @@ public class MetodoPagoJDBC {
     }
 
     public Optional<MetodoPago> getMetodoPagoById(String id) {
-        String sql = "SELECT " + COLUMNAS + " FROM metodos_pago WHERE id = ?";
+        String sql = "SELECT " + COLUMNAS + " FROM metodos_pago WHERE id = ? And activo = TRUE";
         return conexionDB.query(sql, new MetodoPagoRowMapper(), Db.uuid(id))
                 .stream().findFirst();
     }
@@ -40,13 +40,13 @@ public class MetodoPagoJDBC {
     }
 
     public MetodoPago updateMetodoPago(String id, MetodoPago m) {
-        String sql = "UPDATE metodos_pago SET nombre = ?, comision = ? WHERE id = ?";
+        String sql = "UPDATE metodos_pago SET nombre = ?, comision = ? WHERE id = ? AND activo = TRUE";
         conexionDB.update(sql, m.getNombre(), m.getComision(), Db.uuid(id));
         return new MetodoPago(id, m.getNombre(), m.getComision());
     }
 
     public void deleteMetodoPago(String id) {
-        String sql = "UPDATE metodos_pago SET activo = false WHERE id = ?";
+        String sql = "UPDATE metodos_pago SET activo = false WHERE id = ? AND activo = TRUE";
         conexionDB.update(sql, Db.uuid(id));
     }
 }

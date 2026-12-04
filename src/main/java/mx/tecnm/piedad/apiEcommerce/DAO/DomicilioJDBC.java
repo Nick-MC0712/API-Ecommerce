@@ -27,7 +27,7 @@ public class DomicilioJDBC {
     }
 
     public Optional<Domicilio> getDomicilioById(String id) {
-        String sql = "SELECT " + COLUMNAS + " FROM domicilios WHERE id = ?";
+        String sql = "SELECT " + COLUMNAS + " FROM domicilios WHERE id = ? AND activo = TRUE";
         return conexionDB.query(sql, new DomicilioRowMapper(), Db.uuid(id))
                 .stream().findFirst();
     }
@@ -42,7 +42,7 @@ public class DomicilioJDBC {
     }
 
     public Domicilio updateDomicilio(String id, Domicilio d) {
-        String sql = "UPDATE domicilios SET calle = ?, numero = ?, colonia = ?, cp = ?, estado = ?, ciudad = ?, usuarios_id = ? WHERE id = ?";
+        String sql = "UPDATE domicilios SET calle = ?, numero = ?, colonia = ?, cp = ?, estado = ?, ciudad = ?, usuarios_id = ? WHERE id = ? AND activo = TRUE";
         conexionDB.update(sql, d.getCalle(), d.getNumero(), d.getColonia(), d.getCp(),
                 d.getEstado(), d.getCiudad(), Db.uuidONulo(d.getUsuariosId()), Db.uuid(id));
         return new Domicilio(id, d.getCalle(), d.getNumero(), d.getColonia(), d.getCp(),
@@ -50,7 +50,7 @@ public class DomicilioJDBC {
     }
 
     public void deleteDomicilio(String id) {
-        String sql = "UPDATE domicilios SET activo = false WHERE id = ?";
+        String sql = "UPDATE domicilios SET activo = false WHERE id = ? AND activo = TRUE";
         conexionDB.update(sql, Db.uuid(id));
     }
 }

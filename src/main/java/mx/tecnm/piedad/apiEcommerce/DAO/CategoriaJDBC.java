@@ -27,7 +27,7 @@ public class CategoriaJDBC {
     }
 
     public Optional<Categoria> getCategoriaById(String id) {
-        String sql = "SELECT " + COLUMNAS + " FROM categorias WHERE id = ?";
+        String sql = "SELECT " + COLUMNAS + " FROM categorias WHERE id = ? AND activo = TRUE";
         return conexionDB.query(sql, new CategoriaRowMapper(), Db.uuid(id))
                 .stream().findFirst();
     }
@@ -40,13 +40,13 @@ public class CategoriaJDBC {
     }
 
     public Categoria updateCategoria(String id, Categoria categoria) {
-    String sql = "UPDATE categorias SET nombre = ? WHERE id = ?";
+    String sql = "UPDATE categorias SET nombre = ? WHERE id = ? AND activo = TRUE";
     conexionDB.update(sql, categoria.getNombre(), Db.uuid(id));
     return new Categoria(id, categoria.getNombre());
     }
 
     public void deleteCategoria(String id) {
-        String sql = "UPDATE categorias SET activo = false WHERE id = ?";
+        String sql = "UPDATE categorias SET activo = false WHERE id = ? AND activo =  TRUE";
         conexionDB.update(sql, Db.uuid(id));
     }
 }
